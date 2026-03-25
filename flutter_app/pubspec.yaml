@@ -1,0 +1,69 @@
+name: flossk
+description: تطبيق فلوسك - نظام إدارة الميزانية الشخصية
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
+
+  # State Management
+  provider: ^6.1.2
+
+  # Database
+  sqflite: ^2.3.2
+  path: ^1.9.0
+
+  # Charts
+  fl_chart: ^0.68.0
+
+  # UI
+  google_fonts: ^6.2.1
+  percent_indicator: ^4.2.3
+
+  # Notifications
+  flutter_local_notifications: ^17.2.2
+  timezone: ^0.9.4
+
+  # Image
+  image_picker: ^1.1.2
+
+  # Storage
+  shared_preferences: ^2.3.2
+  path_provider: ^2.1.3
+
+  # Voice Input
+  speech_to_text: ^7.3.0
+
+  # Security
+  local_auth: ^2.3.0
+  flutter_secure_storage: ^9.2.4
+
+  # Network
+  http: ^1.2.2
+
+  # Home Widget
+  home_widget: ^0.7.0
+
+  # Web
+  web: ^1.1.0
+
+  # Utilities
+  cupertino_icons: ^1.0.8
+  uuid: ^4.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/

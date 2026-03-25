@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="سياسة الخصوصية لتطبيق فلوسك – كيف نجمع ونستخدم ونحمي بياناتك الشخصية." />
+  <title>سياسة الخصوصية – فلوسك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f1117;
+      --surface: #16191f;
+      --border: #2a2e37;
+      --accent: #7c5cbf;
+      --accent2: #4ecdc4;
+      --text: #e8eaf0;
+      --muted: #8b92a5;
+      --radius: 14px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; min-height: 100vh; }
+
+    /* ── Nav ─────────────────────────────────── */
+    .nav { position: sticky; top: 0; z-index: 100; background: rgba(15,17,23,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 1.5rem; }
+    .nav__inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav__logo { display: flex; align-items: center; gap: .5rem; font-weight: 800; font-size: 1.2rem; text-decoration: none; color: var(--text); }
+    .nav__logo-icon { font-size: 1.5rem; }
+    .nav__back { display: inline-flex; align-items: center; gap: .4rem; color: var(--accent2); text-decoration: none; font-size: .9rem; font-weight: 600; transition: opacity .2s; }
+    .nav__back:hover { opacity: .75; }
+
+    /* ── Layout ──────────────────────────────── */
+    .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+
+    /* ── Header ──────────────────────────────── */
+    .page-header { text-align: center; margin-bottom: 3rem; }
+    .page-header__badge { display: inline-block; background: linear-gradient(135deg,#7c5cbf22,#4ecdc422); border: 1px solid #7c5cbf44; border-radius: 999px; padding: .3rem 1rem; font-size: .8rem; color: var(--accent2); margin-bottom: 1rem; }
+    .page-header h1 { font-size: 2.2rem; font-weight: 900; background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: .75rem; }
+    .page-header .date { color: var(--muted); font-size: .85rem; }
+
+    /* ── Sections ────────────────────────────── */
+    .policy-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; margin-bottom: 1.5rem; }
+    .policy-section h2 { font-size: 1.15rem; font-weight: 700; color: var(--accent2); margin-bottom: 1rem; display: flex; align-items: center; gap: .6rem; }
+    .policy-section h2 .icon { font-size: 1.2rem; }
+    .policy-section p { color: var(--muted); font-size: .95rem; margin-bottom: .8rem; }
+    .policy-section p:last-child { margin-bottom: 0; }
+    .policy-section ul { list-style: none; padding: 0; }
+    .policy-section ul li { color: var(--muted); font-size: .95rem; padding: .4rem 0; padding-right: 1.4rem; position: relative; }
+    .policy-section ul li::before { content: '✦'; position: absolute; right: 0; color: var(--accent); font-size: .6rem; top: .55rem; }
+
+    /* ── Contact Box ─────────────────────────── */
+    .contact-box { background: linear-gradient(135deg, #7c5cbf18, #4ecdc418); border: 1px solid #7c5cbf44; border-radius: var(--radius); padding: 2rem; text-align: center; }
+    .contact-box h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
+    .contact-box p { color: var(--muted); margin-bottom: 1rem; font-size: .9rem; }
+    .contact-box a { color: var(--accent2); text-decoration: none; font-weight: 600; }
+    .contact-box a:hover { text-decoration: underline; }
+
+    /* ── Footer ──────────────────────────────── */
+    .mini-footer { text-align: center; padding: 2rem; color: var(--muted); font-size: .82rem; border-top: 1px solid var(--border); }
+    .mini-footer a { color: var(--accent2); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-icon">💰</span>
+        <span>فلوسك</span>
+      </a>
+      <a href="index.html" class="nav__back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        العودة للرئيسية
+      </a>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <div class="container">
+    <div class="page-header">
+      <div class="page-header__badge">🔒 خصوصيتك تهمنا</div>
+      <h1>سياسة الخصوصية</h1>
+      <p class="date">آخر تحديث: يناير 2025</p>
+    </div>
+
+    <div class="policy-section">
+      <h2><span class="icon">📋</span> مقدمة</h2>
+      <p>أهلاً بك في فلوسك. نحن نأخذ خصوصيتك على محمل الجد. تشرح سياسة الخصوصية هذه كيف نجمع معلوماتك ونستخدمها ونحميها عند استخدام تطبيقنا.</p>
+      <p>باستخدامك لتطبيق فلوسك، فأنت توافق على الممارسات الموضّحة في هذه السياسة.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2><span class="icon">📦</span> المعلومات التي نجمعها</h2>
+      <p>نجمع فقط المعلومات الضرورية لتقديم خدمتنا بشكل صحيح:</p>
+      <ul>
+        <li>بيانات مالية تُدخلها أنت بنفسك (دخل، مصروفات، استقطاعات) — تُخزّن محلياً على جهازك فقط</li>
+        <li>إعدادات التطبيق والتفضيلات الشخصية (العملة، اللغة، الإشعارات)</li>
+        <li>إحصائيات استخدام مجهولة الهوية لتحسين تجربة المستخدم (بيانات مجمّعة فقط)</li>
+        <li>معلومات تقنية بسيطة: إصدار التطبيق ونوع الجهاز ونظام التشغيل</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2><span class="icon">🏠</span> تخزين البيانات محلياً</h2>
+      <p>البيانات المالية الخاصة بك — دخلك ومصاريفك وميزانيتك — <strong>تُحفظ حصرياً على جهازك</strong> ولا تُرسل إلى أي خادم خارجي. جميع الحسابات والتقارير تتم داخل التطبيق مباشرةً.</p>
+      <p>لا نمتلك أي خادم يخزّن بياناتك المالية الشخصية. نحن نؤمن بأن بيانات أموالك يجب أن تبقى في يدك.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2><span class="icon">🔒</span> الأمان والحماية</h2>
+      <ul>
+        <li>تشفير البيانات المحلية باستخدام معايير التشفير الحديثة</li>
+        <li>دعم قفل التطبيق بالبصمة أو كود PIN</li>
+        <li>لا يتطلب التطبيق اتصالاً بالإنترنت لأداء وظائفه الأساسية</li>
+        <li>النسخ الاحتياطي اختياري وتحت سيطرتك الكاملة</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2><span class="icon">🚫</span> ما لا نفعله أبداً</h2>
+      <ul>
+        <li>لا نبيع بياناتك أو نشاركها مع أي جهة خارجية</li>
+        <li>لا نستخدم بياناتك لأغراض إعلانية</li>
+        <li>لا نطلب صلاحيات غير ضرورية لعمل التطبيق</li>
+        <li>لا نتتبع موقعك الجغرافي أو هويتك الشخصية</li>
+        <li>لا نشارك أي بيانات مع شركات تحليل أو تتبع الإعلانات</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2><span class="icon">📣</span> الإشعارات</h2>
+      <p>إذا أذنت للتطبيق بإرسال إشعارات، فنحن نستخدمها فقط لتذكيرك بأهدافك المالية ومصاريفك المتكررة والتنبيهات التي ضبطتها أنت. يمكنك إيقاف الإشعارات في أي وقت من إعدادات التطبيق أو نظام التشغيل.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2><span class="icon">👶</span> خصوصية الأطفال</h2>
+      <p>تطبيق فلوسك موجّه للمستخدمين الذين تجاوزوا 13 عاماً. لا نجمع عن قصد أي بيانات شخصية من الأطفال دون سن 13. إذا اكتشفت أن طفلاً استخدم التطبيق وزوّدنا ببيانات، يرجى تواصل معنا فوراً لحذفها.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2><span class="icon">🔄</span> تحديثات السياسة</h2>
+      <p>قد نحدّث سياسة الخصوصية من وقت لآخر. سنخطرك بأي تغييرات جوهرية عبر إشعار داخل التطبيق أو تحديث التاريخ الظاهر أعلى هذه الصفحة. نشجعك على مراجعة هذه الصفحة دورياً.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2><span class="icon">⚖️</span> حقوقك</h2>
+      <ul>
+        <li>حق الوصول: يمكنك الاطلاع على جميع بياناتك مباشرةً داخل التطبيق</li>
+        <li>حق الحذف: يمكنك حذف جميع بياناتك عبر إعدادات التطبيق ← "حذف جميع البيانات"</li>
+        <li>حق التصدير: يمكنك تصدير بياناتك بصيغة PDF أو Excel في أي وقت</li>
+        <li>حق الاعتراض: يمكنك تعطيل إحصائيات الاستخدام المجهولة من إعدادات التطبيق</li>
+      </ul>
+    </div>
+
+    <div class="contact-box">
+      <h3>هل لديك أسئلة حول خصوصيتك؟</h3>
+      <p>نحن هنا للإجابة على أي استفسار يخص بياناتك وخصوصيتك</p>
+      <a href="mailto:privacy@flousk.app">privacy@flousk.app</a>
+    </div>
+  </div>
+
+  <footer class="mini-footer">
+    <p>© 2025 فلوسك · <a href="index.html">الرئيسية</a> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a></p>
+  </footer>
+
+</body>
+</html>
