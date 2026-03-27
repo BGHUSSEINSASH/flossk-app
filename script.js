@@ -497,5 +497,192 @@
     }
   }
 
+  /* ═══════════════════════════════════════════════
+     3D Motion Graphics & Interactive Animations
+  ═══════════════════════════════════════════════ */
+
+  /* ── 3D Mouse-Tracking Tilt on Feature Cards ── */
+  var tiltCards = document.querySelectorAll('.feature-card, .price-card, .testi-card, .cc, .vi-card');
+  var isMobile = window.innerWidth <= 768;
+
+  if (!isMobile) {
+    tiltCards.forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        var rect = card.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        var centerX = rect.width / 2;
+        var centerY = rect.height / 2;
+        var rotateX = ((y - centerY) / centerY) * -8;
+        var rotateY = ((x - centerX) / centerX) * 8;
+        card.style.transform = 'perspective(800px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) translateY(-8px) scale(1.02)';
+      });
+      card.addEventListener('mouseleave', function () {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  /* ── Parallax Floating Shapes on Scroll ── */
+  var floatingShapeContainers = document.querySelectorAll('.floating-shapes');
+  var ticking = false;
+
+  function updateParallax() {
+    var scrollY = window.scrollY;
+    floatingShapeContainers.forEach(function (container) {
+      var rect = container.parentElement.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        var progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+        var shapes = container.querySelectorAll('.f-shape');
+        shapes.forEach(function (shape, i) {
+          var speed = (i % 3 + 1) * 15;
+          var direction = i % 2 === 0 ? 1 : -1;
+          var translateY = (progress - 0.5) * speed * direction;
+          var translateX = (progress - 0.5) * (speed * 0.3) * -direction;
+          shape.style.transform = shape.style.transform.replace(/translate\([^)]*\)/g, '') + ' translate(' + translateX + 'px,' + translateY + 'px)';
+        });
+      }
+    });
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      requestAnimationFrame(updateParallax);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  /* ── 3D Perspective Scroll on Hero Phone ── */
+  var heroPhone = document.querySelector('.phone-body');
+  if (heroPhone && !isMobile) {
+    window.addEventListener('mousemove', function (e) {
+      var x = (e.clientX / window.innerWidth - 0.5) * 2;
+      var y = (e.clientY / window.innerHeight - 0.5) * 2;
+      heroPhone.style.transform = 'rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 5) + 'deg) translateY(' + (Math.sin(Date.now() / 800) * 8) + 'px)';
+    });
+  }
+
+  /* ── Staggered 3D Entrance for Feature Cards ── */
+  var cardObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        var cards = entry.target.querySelectorAll('.feature-card, .price-card, .testi-card, .step, .cl-item, .trust-item');
+        cards.forEach(function (card, index) {
+          setTimeout(function () {
+            card.style.opacity = '1';
+            card.style.transform = 'perspective(800px) rotateY(0) translateX(0)';
+          }, index * 100);
+        });
+        cardObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  // Apply initial hidden state & observe grid containers
+  var gridContainers = document.querySelectorAll('.features__grid, .pricing-grid, .steps, .changelog-timeline, .trust-bar__inner');
+  gridContainers.forEach(function (grid) {
+    var items = grid.querySelectorAll('.feature-card, .price-card, .step, .cl-item, .trust-item');
+    items.forEach(function (item) {
+      item.style.opacity = '0';
+      item.style.transform = 'perspective(800px) rotateY(-15deg) translateX(-30px)';
+      item.style.transition = 'all .6s cubic-bezier(.4,0,.2,1)';
+    });
+    cardObserver.observe(grid);
+  });
+
+  /* ── Animated SVG Draw-on-Scroll ── */
+  var svgObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        var paths = entry.target.querySelectorAll('.draw-path');
+        paths.forEach(function (path, i) {
+          setTimeout(function () {
+            path.style.strokeDashoffset = '0';
+          }, i * 300);
+        });
+        svgObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.illust-svg').forEach(function (svg) {
+    svgObserver.observe(svg);
+  });
+
+  /* ── Ripple Effect on Buttons ── */
+  document.querySelectorAll('.btn--primary, .store-btn').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      var ripple = document.createElement('span');
+      ripple.style.cssText = 'position:absolute;border-radius:50%;background:rgba(255,255,255,.3);transform:scale(0);animation:rippleBtn .6s ease-out;pointer-events:none;';
+      var rect = btn.getBoundingClientRect();
+      var size = Math.max(rect.width, rect.height);
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      btn.style.position = 'relative';
+      btn.style.overflow = 'hidden';
+      btn.appendChild(ripple);
+      setTimeout(function () { ripple.remove(); }, 600);
+    });
+  });
+
+  /* ── Add ripple animation ── */
+  var rippleStyle = document.createElement('style');
+  rippleStyle.textContent = '@keyframes rippleBtn{to{transform:scale(4);opacity:0}}';
+  document.head.appendChild(rippleStyle);
+
+  /* ── Mouse Glow Effect on Voice Section ── */
+  var voiceSection = document.querySelector('.voice-section');
+  if (voiceSection && !isMobile) {
+    voiceSection.addEventListener('mousemove', function (e) {
+      var rect = voiceSection.getBoundingClientRect();
+      var x = e.clientX - rect.left;
+      var y = e.clientY - rect.top;
+      voiceSection.style.setProperty('--glow-x', x + 'px');
+      voiceSection.style.setProperty('--glow-y', y + 'px');
+      var bg = voiceSection.querySelector('.voice-bg');
+      if (bg) {
+        bg.style.background = 'radial-gradient(600px circle at ' + x + 'px ' + y + 'px, rgba(0,122,51,.15), transparent 40%), var(--grad-hero)';
+      }
+    });
+  }
+
+  /* ── Counter Spin on Section Badge Icons ── */
+  var badgeObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = 'none';
+        entry.target.offsetHeight;
+        entry.target.style.animation = '';
+        badgeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.section-badge').forEach(function (badge) {
+    badgeObserver.observe(badge);
+  });
+
+  /* ── 3D Tilt on Comparison Table Rows ── */
+  if (!isMobile) {
+    document.querySelectorAll('.comp-table tbody tr').forEach(function (row) {
+      row.style.transition = 'all .3s ease';
+      row.addEventListener('mouseenter', function () {
+        row.style.transform = 'scale(1.02) translateX(-4px)';
+        row.style.boxShadow = '0 4px 16px rgba(0,122,51,.1)';
+      });
+      row.addEventListener('mouseleave', function () {
+        row.style.transform = '';
+        row.style.boxShadow = '';
+      });
+    });
+  }
+
+  /* ── Resize Listener for Mobile Detection ── */
+  window.addEventListener('resize', function () {
+    isMobile = window.innerWidth <= 768;
+  });
+
 })();
 
