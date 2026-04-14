@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="نصائح مالية - فلوسك" />
+  <title>نصائح مالية - فلوسك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .tips-page { padding: 40px 20px; min-height: 100vh; }
+    .tips-container { max-width: 900px; margin: 0 auto; }
+    .tips-header { 
+      text-align: center; 
+      margin-bottom: 40px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      padding: 40px;
+      border-radius: 20px;
+    }
+    .tips-header h1 { font-size: 32px; font-weight: 900; margin-bottom: 12px; }
+    .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .tip-card {
+      background: white;
+      border-radius: 14px;
+      padding: 24px;
+      border-left: 4px solid #4f46e5;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .tip-card:hover { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(79, 70, 229, 0.2); }
+    .tip-emoji { font-size: 40px; margin-bottom: 12px; }
+    .tip-title { font-size: 18px; font-weight: 700; color: #0f172a; margin-bottom: 12px; }
+    .tip-text { font-size: 14px; color: #475569; line-height: 1.6; }
+    .categories-section { margin-top: 40px; }
+    .category-h2 { font-size: 22px; font-weight: 700; color: #2563eb; margin: 30px 0 20px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__logo"><span class="logo-icon">💰</span><span>فلوسك</span></a>
+      <ul style="list-style: none; display: flex; gap: 20px;">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="help.html">المساعدة</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- TIPS CONTENT -->
+  <div class="tips-page">
+    <div class="tips-container">
+      <div class="tips-header">
+        <h1>💡 نصائح مالية ذهبية</h1>
+        <p>تحسّن إدارتك المالية مع هذه النصائح الثمينة</p>
+      </div>
+
+      <h2 class="category-h2">🎯 أساسيات الميزانية</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-emoji">📊</div>
+          <div class="tip-title">قاعدة 50/30/20</div>
+          <div class="tip-text">خصص 50% من دخلك للاحتياجات الأساسية، 30% للرغبات، و20% للادخار والاستثمار</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-emoji">📝</div>
+          <div class="tip-title">سجّل يومياً</div>
+          <div class="tip-text">قم بتسجيل مصاريفك يومياً لتجنب نسيان المبالغ الصغيرة التي تتراكم بسرعة</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-emoji">🎯</div>
+          <div class="tip-title">حدد سقفاً يومياً</div>
+          <div class="tip-text">ضع حد أقصى لمصاريفك اليومية واحرص على الالتزام به 100%</div>
+        </div>
+      </div>
+
+      <h2 class="category-h2">🛒 تقليل المصاريف</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-emoji">⏰</div>
+          <div class="tip-title">اختبر 24 ساعة</div>
+          <div class="tip-text">قبل أي شراء غير ضروري، انتظر 24 ساعة. إذا ظللت تريده بعدها، اشتره</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-emoji">📋</div>
+          <div class="tip-title">راجع الاشتراكات</div>
+          <div class="tip-text">قم بمراجعة اشتراكاتك الشهرية بانتظام وألغِ ما لا تستخدمه فعلاً</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-emoji">🔍</div>
+          <div class="tip-title">ابحث عن بدائل</div>
+          <div class="tip-text">ابحث عن بدائل أرخص للمنتجات التي تستهلكها بانتظام ووفّر أموالاً</div>
+        </div>
+      </div>
+
+      <h2 class="category-h2">🏦 الادخار والاستثمار</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-emoji">💰</div>
+          <div class="tip-title">ادخر أولاً</div>
+          <div class="tip-text">ادخر أولاً ثم أنفق الباقي وليس العكس. هذا مفتاح النجاح المالي</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-emoji">🎁</div>
+          <div class="tip-title">منفصل أموالك</div>
+          <div class="tip-text">استخدم المحافظ لفصل أموالك: راتب، مصاريف يومية، ادخار، استثمار</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-emoji">🚀</div>
+          <div class="tip-title">أهداف محددة</div>
+          <div class="tip-text">ضع أهداف ادخار واضحة ومحددة بتاريخ. شيء بدون هدف مجرد تمني!</div>
+        </div>
+      </div>
+
+      <h2 class="category-h2">💭 السلوك المالي</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-emoji">🚫</div>
+          <div class="tip-title">تجنب الشراء العاطفي</div>
+          <div class="tip-text">لا تشتري تحت تأثير المشاعر. خطط لمشترياتك مسبقاً والتزم بالخطة</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-emoji">⚖️</div>
+          <div class="tip-title">قارن أنفاقك</div>
+          <div class="tip-text">قارن نفقاتك الشهرية والسنة السابقة لاكتشاف أنماط الإنفاق</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-emoji">🎓</div>
+          <div class="tip-title">تعلم مستمر</div>
+          <div class="tip-text">استثمر في تعليم نفسك عن المال والاستثمار. المعرفة الأفضل عائد!</div>
+        </div>
+      </div>
+
+      <h2 class="category-h2">📈 التطوير المالي</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-emoji">💎</div>
+          <div class="tip-title">كل دينار مهم</div>
+          <div class="tip-text">كل دينار توفره اليوم هو استثمار في مستقبلك وحياتك الأفضل</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-emoji">📌</div>
+          <div class="tip-title">اتبع خطتك</div>
+          <div class="tip-text">ضع خطة مالية واضحة واتبعها بانضباط. النتائج تأتي مع الوقت والصبر</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-emoji">🌱</div>
+          <div class="tip-title">نمو مستمر</div>
+          <div class="tip-text">راجع أهدافك وخطتك كل ثلاثة أشهر وعدّل ما تحتاج تعديله</div>
+        </div>
+      </div>
+
+      <div style="background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border-radius: 14px; padding: 30px; text-align: center; margin-top: 40px;">
+        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">✓ ابدأ رحلتك المالية اليوم</h3>
+        <p style="margin-bottom: 20px;">استخدم تطبيق فلوسك لتتبع مصاريفك وتحقيق أهدافك المالية</p>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a href="index.html#download" style="background: white; color: #4f46e5; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">تحميل التطبيق</a>
+          <a href="index.html#demo" style="background: rgba(255,255,255,0.2); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid white;">جرب الويب</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="ft-logo"><span>💰</span><span>فلوسك</span></a>
+      </div>
+      <div class="footer__col">
+        <h4>الروابط</h4>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="help.html">المساعدة</a></li>
+          <li><a href="privacy.html">الخصوصية</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="mailto:Sash07762425266@gmail.com">البريد</a></li>
+          <li><a href="tel:+9647762425266">الهاتف</a></li>
+          <li><a href="https://wa.me/9647762425266" target="_blank">واتساب</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container ft-bot">
+        <p>© 2026 فلوسك - تطوير: BGHUSSEINSASH</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
