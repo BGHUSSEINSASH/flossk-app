@@ -19,6 +19,9 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta name="description" content="\u0641\u0644\u0648\u0633\u0643 - \u062a\u0637\u0628\u064a\u0642 \u0625\u062f\u0627\u0631\u0629 \u0645\u0627\u0644\u064a\u0629 \u0630\u0643\u064a\u0629">
   <meta name="theme-color" content="#4F46E5">
 
@@ -65,6 +68,32 @@
   </div>
 
   <script>
+    const APP_VERSION = '3.1.0+4';
+    const APP_VERSION_KEY = 'flossk_web_version';
+
+    async function refreshCachedVersion() {
+      try {
+        const previousVersion = localStorage.getItem(APP_VERSION_KEY);
+        if (previousVersion !== APP_VERSION) {
+          if ('serviceWorker' in navigator) {
+            const registrations = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(registrations.map((registration) => registration.unregister()));
+          }
+
+          if ('caches' in window) {
+            const cacheKeys = await caches.keys();
+            await Promise.all(cacheKeys.map((cacheKey) => caches.delete(cacheKey)));
+          }
+        }
+
+        localStorage.setItem(APP_VERSION_KEY, APP_VERSION);
+      } catch (_) {
+        localStorage.setItem(APP_VERSION_KEY, APP_VERSION);
+      }
+    }
+
+    window.__flosskVersionReady = refreshCachedVersion();
+
     // PWA install prompt handler
     let deferredPrompt;
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -85,6 +114,13 @@
       deferredPrompt = null;
     });
   </script>
-  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    (window.__flosskVersionReady ?? Promise.resolve()).finally(() => {
+      const bootstrapScript = document.createElement('script');
+      bootstrapScript.src = 'flutter_bootstrap.js?v=3.1.0+4';
+      bootstrapScript.async = true;
+      document.body.appendChild(bootstrapScript);
+    });
+  </script>
 </body>
 </html>
